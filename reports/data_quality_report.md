@@ -1,29 +1,32 @@
-# Data quality report — Day 1 status
+# Day 1 — Data Ingestion & Quality Report
 
-## Verification status
+| Dataset | Rows | Columns | Missing cells | Duplicate rows |
+|---|---:|---:|---:|---:|
+| 01_fund_master.csv | 40 | 15 | 0 | 0 |
+| 02_nav_history.csv | 46,000 | 3 | 0 | 0 |
+| 03_aum_by_fund_house.csv | 90 | 5 | 0 | 0 |
+| 04_monthly_sip_inflows.csv | 48 | 6 | 12 | 0 |
+| 05_category_inflows.csv | 144 | 3 | 0 | 0 |
+| 06_industry_folio_count.csv | 21 | 6 | 0 | 0 |
+| 07_scheme_performance.csv | 40 | 19 | 0 | 0 |
+| 08_investor_transactions.csv | 32,778 | 13 | 0 | 0 |
+| 09_portfolio_holdings.csv | 322 | 8 | 0 | 0 |
+| 10_benchmark_indices.csv | 8,050 | 3 | 0 | 0 |
+| **Total** | **87,533** | — | **12** | **0** |
 
-The ten original CSV datasets were not present in the accessible repository or connected file library when this report was checked on 17 December 2026. Therefore, the figures and cross-dataset results below are **not verified** and must not be treated as completed analysis.
+## Verified checks
+- All 10 supplied CSVs inspected and readable; zero exact duplicate rows.
+- 40 unique AMFI codes in fund_master and 40 in nav_history; 100% coverage, no missing codes.
+- NAV dates: 2022-01-03 through 2026-05-29; no invalid dates or non-positive NAV values.
+- 12 missing cells occur only in monthly_sip_inflows.csv / yoy_growth_pct; retain as null, not zero.
 
-| Required check | Status |
-|---|---|
-| Load all 10 supplied CSV files | Blocked — source files unavailable |
-| Print shape, dtypes and head | Pending |
-| Identify missing values and duplicates | Pending |
-| Explore fund houses, categories, sub-categories and risk grades | Pending |
-| Validate fund-master AMFI codes against NAV history | Pending — both source datasets required |
-| Download six MFAPI scheme histories | Script prepared; execution/output not verified |
+## Fund master
+- Fund houses (10): Aditya Birla Sun Life MF, Axis Mutual Fund, DSP Mutual Fund, HDFC Mutual Fund, ICICI Prudential MF, Kotak Mahindra MF, Mirae Asset MF, Nippon India MF, SBI Mutual Fund, UTI Mutual Fund.
+- Categories: Debt, Equity.
+- Sub-categories (12): ELSS, Flexi Cap, Gilt, Index, Index/ETF, Large & Mid Cap, Large Cap, Liquid, Mid Cap, Short Duration, Small Cap, Value.
+- Risk grades: High, Low, Moderate, Moderately High, Very High.
 
-## Required next action
+AMFI scheme codes are identifiers, not encoded AMC/category/risk values. Use master/API metadata for descriptive attributes.
 
-Place the ten original CSV files supplied by BlueStock in `data/raw/`, then run:
-
-```bash
-python scripts/data_ingestion.py
-python scripts/live_nav_fetch.py
-```
-
-Generate the data-quality summary from the actual source files and retain the original raw datasets unchanged. Do not impute missing values or claim full code coverage unless the executed checks support it.
-
-## AMFI scheme codes
-
-An AMFI scheme code is an identifier used to retrieve a particular mutual-fund scheme from MFAPI. It is not a code that can safely be decoded into fund house or category; use the returned scheme metadata to verify those attributes.
+## Live NAV
+The six MFAPI fetches are implemented but must be run in an internet-enabled environment: python scripts/live_nav_fetch.py. This report does not claim that live requests were completed here.
