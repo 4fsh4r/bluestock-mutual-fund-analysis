@@ -1,22 +1,29 @@
-# Data quality report
+# Data quality report — Day 1 status
 
-| Dataset | Rows | Columns | Missing cells | Exact duplicates |
-|---|---:|---:|---:|---:|
-| portfolio_holdings | 322 | 8 | 0 | 0 |
-| monthly_sip_inflows | 48 | 6 | 12 | 0 |
-| nav_history | 46,000 | 3 | 0 | 0 |
-| industry_folio_count | 21 | 6 | 0 | 0 |
-| benchmark_indices | 8,050 | 3 | 0 | 0 |
-| aum_by_fund_house | 90 | 5 | 0 | 0 |
-| investor_transactions | 32,778 | 13 | 0 | 0 |
-| fund_master | 40 | 15 | 0 | 0 |
-| scheme_performance | 40 | 19 | 0 | 0 |
-| category_inflows | 144 | 3 | 0 | 0 |
+## Verification status
 
-## Cross-dataset checks
-- Fund-master schemes: 40
-- AMFI codes represented in NAV: 40
-- Fund-master codes absent from NAV: none
-- NAV codes absent from fund master: none
-- Monthly SIP inflows contains 12 missing cells; retained as null because no defensible imputation is specified.
-- No exact duplicate rows were found in the ten supplied CSVs.
+The ten original CSV datasets were not present in the accessible repository or connected file library when this report was checked on 17 December 2026. Therefore, the figures and cross-dataset results below are **not verified** and must not be treated as completed analysis.
+
+| Required check | Status |
+|---|---|
+| Load all 10 supplied CSV files | Blocked — source files unavailable |
+| Print shape, dtypes and head | Pending |
+| Identify missing values and duplicates | Pending |
+| Explore fund houses, categories, sub-categories and risk grades | Pending |
+| Validate fund-master AMFI codes against NAV history | Pending — both source datasets required |
+| Download six MFAPI scheme histories | Script prepared; execution/output not verified |
+
+## Required next action
+
+Place the ten original CSV files supplied by BlueStock in `data/raw/`, then run:
+
+```bash
+python scripts/data_ingestion.py
+python scripts/live_nav_fetch.py
+```
+
+Generate the data-quality summary from the actual source files and retain the original raw datasets unchanged. Do not impute missing values or claim full code coverage unless the executed checks support it.
+
+## AMFI scheme codes
+
+An AMFI scheme code is an identifier used to retrieve a particular mutual-fund scheme from MFAPI. It is not a code that can safely be decoded into fund house or category; use the returned scheme metadata to verify those attributes.
