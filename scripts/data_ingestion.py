@@ -40,7 +40,7 @@ def fetch_all():
 def main():
     p=argparse.ArgumentParser(); p.add_argument("--skip-nav",action="store_true"); args=p.parse_args()
     OUT.mkdir(parents=True,exist_ok=True); REPORTS.mkdir(parents=True,exist_ok=True)
-    paths=sorted(RAW.glob("*.csv"))
+    paths=sorted(p for p in RAW.glob("*.csv") if not p.name.startswith("live_nav_"))
     if len(paths)!=10: raise RuntimeError(f"Expected 10 source CSVs in data/raw; found {len(paths)}")
     frames={}; audits=[]
     for path in paths:
