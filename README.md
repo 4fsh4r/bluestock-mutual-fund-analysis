@@ -26,3 +26,11 @@ All 10 supplied CSVs contain 87,533 rows. Fund master contains 40 unique AMFI co
 
 AMFI codes are identifiers; their digits do not encode fund house, category or risk. Use fund-master/API metadata.
 See reports/data_quality_report.md for the audit.
+
+## Fund Performance Analytics
+- `scripts/performance_analytics.py` computes daily returns for all 40 schemes from observed NAV dates.
+- `reports/daily_return_validation.md` records the distribution validation.
+- `data/processed/daily_return_validation_summary.csv` contains the headline distribution statistics.
+- Formula: daily_return = NAV_t / NAV_(t-1) - 1.
+- Supplied-series validation: 45,960 daily return observations; 40 schemes; 9 absolute daily moves above 5%; none above 10%.
+- Calendar-filled dates are not used for return distribution statistics.
