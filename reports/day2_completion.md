@@ -16,7 +16,7 @@
 | Investor transactions | 32,778 |
 | Portfolio holdings | 322 |
 | Benchmark indices | 8,050 |
-| **Total** | **87,485** |
+| **Total** | **87,533** |
 
 No exact duplicate rows were found in the supplied datasets. The 12 null SIP YoY growth values are retained because prior-year comparisons are unavailable. The 40 null daily-return values are expected first-observation values (one per scheme), not missing NAV values.
 
