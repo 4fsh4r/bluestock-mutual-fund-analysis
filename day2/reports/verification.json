@@ -1,0 +1,21 @@
+{
+  "database": "bluestock_mf.db",
+  "tables_loaded": {
+    "dim_fund": 40,
+    "dim_fund_house": 10,
+    "dim_date": 10853,
+    "fact_nav": 46000,
+    "fact_transactions": 32778,
+    "fact_performance": 40,
+    "fact_aum": 90,
+    "portfolio_holdings": 322,
+    "benchmark_indices": 8050,
+    "monthly_sip_inflows": 48,
+    "category_inflows": 144,
+    "industry_folio_count": 21
+  },
+  "foreign_key_violations": [],
+  "sql_query_smoke_test": {"1": 5, "2": 5, "3": 2, "4": 5, "5": 5, "6": 5, "7": 5, "8": 3, "9": 0, "10": 5},
+  "source_csv_count": 10,
+  "cleaned_csv_count": 10
+}
