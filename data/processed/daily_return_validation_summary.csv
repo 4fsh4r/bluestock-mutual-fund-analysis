@@ -1,0 +1,14 @@
+metric,value
+schemes_with_returns,40
+daily_return_observations,45960
+mean_daily_return_pct,0.06310517590547711
+median_daily_return_pct,0.03402087746056104
+daily_volatility_pct,1.0290414788248918
+p01_pct,-2.59819409796645
+p99_pct,2.761652005735896
+min_pct,-5.810201394918913
+max_pct,6.471309359097144
+negative_day_pct,45.49608355091384
+positive_day_pct,54.49086161879896
+abs_return_gt_5pct_count,9
+abs_return_gt_10pct_count,0
