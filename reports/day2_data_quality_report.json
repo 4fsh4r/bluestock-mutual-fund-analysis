@@ -1,7 +1,7 @@
 {
   "source_dataset_count": 10,
-  "source_rows_total": 87485,
-  "cleaned_rows_total": 87485,
+  "source_rows_total": 87533,
+  "cleaned_rows_total": 87533,
   "rows_by_dataset": {
     "fund_master": 40,
     "nav_history": 46000,
