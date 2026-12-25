@@ -34,3 +34,29 @@ See reports/data_quality_report.md for the audit.
 - Formula: daily_return = NAV_t / NAV_(t-1) - 1.
 - Supplied-series validation: 45,960 daily return observations; 40 schemes; 9 absolute daily moves above 5%; none above 10%.
 - Calendar-filled dates are not used for return distribution statistics.
+
+
+## Dashboard Development — Power BI / Tableau
+
+The dashboard deliverable is organized as a four-page mutual-fund analytics report:
+
+1. **Industry Overview** — AUM, SIP inflows, folio growth and fund-house overview.
+2. **Fund Performance** — scheme-level NAV/performance comparisons and benchmark context.
+3. **Investor Analytics** — transaction activity, investor behaviour and portfolio composition.
+4. **SIP & Market Trends** — monthly SIP trends and category-wise inflows.
+
+### Dashboard deliverable files
+
+The Windows-ready submission package contains:
+- Four page-level dashboard PNG exports in `Reports/`.
+- Consolidated dashboard PDF in `Reports/Dashboard.pdf`.
+- All ten supplied CSV datasets in `Datasets/`.
+- Power Query staging script and reference-query instructions.
+- DAX measures, Power BI theme JSON, model setup notes and build guide.
+- Python data preparation script in `Source Code/`.
+
+### Build the native Power BI report
+
+The repository package includes the data preparation and Power BI setup assets. To create the native `.pbix` file, open Power BI Desktop on Windows, load the CSVs using the supplied Power Query instructions, create the relationships and visuals from `Documentation/PowerBI_Build_Guide.txt`, then save as `bluestock_mf_dashboard.pbix`.
+
+**Data coverage note:** the supplied source files have different date ranges. NAV and benchmark history extend through 29 May 2026; investor transactions run from 1 January 2024 to 30 May 2025; category inflows cover FY2025; and portfolio holdings are a 31 December 2025 snapshot. Dashboard labels should retain these distinctions rather than imply a common reporting date.
