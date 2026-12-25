@@ -1,0 +1,19 @@
+POWER QUERY QUICK IMPORT
+
+1. Power BI Desktop > Transform data > New Source > Blank Query.
+2. Rename it AllTables, open Advanced Editor, paste PowerQuery_AllTables.m.
+3. Change FolderPath to the extracted Datasets folder and click Done.
+4. Create a Reference query for each field below; set its formula bar to the expression.
+
+01_fund_master             = AllTables[fund_master]
+02_nav_history             = AllTables[nav_history]
+03_aum_by_fund_house       = AllTables[aum_by_fund_house]
+04_monthly_sip_inflows     = AllTables[monthly_sip_inflows]
+05_category_inflows        = AllTables[category_inflows]
+06_industry_folio_count    = AllTables[industry_folio_count]
+07_scheme_performance      = AllTables[scheme_performance]
+08_investor_transactions   = AllTables[investor_transactions]
+09_portfolio_holdings      = AllTables[portfolio_holdings]
+10_benchmark_indices       = AllTables[benchmark_indices]
+
+Disable Enable Load for AllTables staging query, then Close & Apply.
