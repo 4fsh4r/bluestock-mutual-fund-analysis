@@ -1,0 +1,38 @@
+BLUESTOCK MUTUAL FUND DASHBOARD — POWER BI BUILD GUIDE
+
+PAGES
+1. Industry Overview: AUM, SIP inflow, folios, scheme count, AUM trend and fund-house comparison.
+2. Fund Performance: risk-return scatter, scheme performance table, NAV drill-through page and fund-house/category/plan slicers.
+3. Investor Analytics: transaction value by state and type, SIP amount by age group, transaction trend and investor slicers.
+4. SIP & Market Trends: monthly SIP inflows, NIFTY50 context and category inflow heatmap.
+
+MODEL
+Fund relationships (one-to-many):
+- 01_fund_master[amfi_code] -> 02_nav_history[amfi_code]
+- 01_fund_master[amfi_code] -> 07_scheme_performance[amfi_code]
+- 01_fund_master[amfi_code] -> 08_investor_transactions[amfi_code]
+- 01_fund_master[amfi_code] -> 09_portfolio_holdings[amfi_code]
+
+Create Date = CALENDAR(DATE(2022,1,1),DATE(2026,12,31)).
+Relate Date[Date] to date/month columns in NAV, AUM, SIP, category inflows, folio counts, transactions and benchmark indices. Use single-direction dimension-to-fact relationships.
+
+VISUALS
+Page 1: KPI cards; AUM by date line chart; latest AUM by fund house bar chart.
+Page 2: Scatter with 3Y return vs annual standard deviation, size by AUM, scheme performance table; NAV detail page with scheme drill-through.
+Page 3: Amount by state, transaction type donut, SIP amount by age group and transaction trend.
+Page 4: SIP inflow by month, NIFTY50 close value line and category-by-month matrix with conditional formatting.
+
+INTERACTIVITY
+Use supplied theme JSON. Add report-page tooltips, scheme drill-through, cross-filtering and slicers. Label currency units and date coverage clearly.
+
+DATA SCOPE
+- NAV and benchmark history: 2022-01-03 to 2026-05-29.
+- Investor transactions: 2024-01-01 to 2025-05-30.
+- Category inflows: FY2025 only (2024-04 to 2025-03).
+- Portfolio holdings: snapshot at 2025-12-31.
+- Fund master: 40 schemes.
+- Latest fund-house AUM: ₹42.87 lakh crore.
+- Latest SIP inflow: ₹31,002 crore; latest folios: 26.12 crore.
+Gross transaction value includes redemptions and must not be labelled net inflow.
+
+Save the native report from Power BI Desktop as bluestock_mf_dashboard.pbix. This repository package does not claim to contain a PBIX.
