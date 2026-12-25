@@ -1,0 +1,16 @@
+POWER BI MODEL SETUP
+
+Import all 10 CSV files. Set AMFI codes to whole number, numeric measures to decimal, and date columns to Date.
+
+Relationships:
+- Fund master AMFI code to NAV, scheme performance, investor transactions and portfolio holdings.
+- Create a Date dimension and relate it to NAV, AUM, SIP, category inflows, folio counts, transactions and benchmark dates.
+- Filter benchmark indices to NIFTY50 for the market-context visual.
+- Create a NAV drill-through page using scheme name and/or AMFI code.
+
+Coverage limitations:
+- Investor transactions: 2024-01-01 to 2025-05-30.
+- Category inflows: FY25 only.
+- Portfolio holdings: one snapshot, 2025-12-31.
+- NAV and benchmark history: through 2026-05-29.
+- This package is not a native PBIX; save the interactive report from Power BI Desktop.
