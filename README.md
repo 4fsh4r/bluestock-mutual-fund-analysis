@@ -1,62 +1,81 @@
 # Bluestock Mutual Fund Analytics Capstone
 
-## Project structure
-- data/raw/: ten supplied CSV source files (included in the Day 1 submission ZIP).
-- data/processed/: generated audit JSON and fetched NAV outputs.
-- scripts/: CSV ingestion, data-quality audit, fund-master exploration and live NAV fetch.
-- sql/: database schema and analytical queries.
-- reports/: project brief and Day 1 audit/completion reports.
-- notebooks/ and dashboard/: reserved for later project days.
+An end-to-end mutual-fund analytics project covering data ingestion, cleaning, SQLite modelling, exploratory analysis, performance and risk metrics, advanced analytics, and dashboard/reporting deliverables.
 
-## Setup
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+## Evaluation deliverables
+
+| ID | Deliverable | Repository location / implementation |
+|---|---|---|
+| D1 | ETL pipeline | `scripts/` — ingestion, cleaning/loading and live NAV fetch utilities |
+| D2 | SQLite database | `sql/schema.sql`, `sql/queries.sql`, `day2/schema.sql`, `day2/queries.sql`; database files are intentionally excluded from Git |
+| D3 | EDA | `notebooks/` and data-quality/audit material under `reports/` |
+| D4 | Performance metrics | `scripts/performance_analytics.py`, `sql/performance_analytics_queries.sql`, validation summary under `data/processed/` |
+| D5 | Interactive dashboard | `dashboard/` and dashboard build assets/documentation in the submission materials; a native PBIX must be saved from Power BI Desktop |
+| D6 | Advanced analytics | Advanced risk, cohort, recommendation and simulation work should be placed in `notebooks/05_advanced_analytics.ipynb` and supporting scripts |
+| D7 | Final report and slides | `reports/` |
+
+## Repository structure
+
+- `data/raw/` — original source CSVs (large/raw data may be supplied separately).
+- `data/processed/` — reproducible processed outputs and validation summaries.
+- `scripts/` — Python ingestion, cleaning, NAV retrieval and analytics.
+- `sql/` — SQLite schema and analytical queries.
+- `notebooks/` — reproducible analysis notebooks.
+- `dashboard/` — dashboard assets and build documentation.
+- `reports/` — audit reports, data dictionary and final project documentation.
+- `day2/` — database schema, queries, data dictionary and verification outputs.
+
+## Setup (Windows PowerShell)
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-python scripts/data_ingestion.py --skip-nav
 ```
 
-Fetch the six configured MFAPI histories (internet required):
-```bash
+Run the ingestion pipeline (where the source data is available):
+
+```powershell
+python scripts/data_ingestion.py --skip-nav
+python scripts/clean_and_load.py
+python scripts/performance_analytics.py
+```
+
+Live NAV retrieval requires an internet connection:
+
+```powershell
 python scripts/live_nav_fetch.py
 ```
 
-## Verified Day 1 checks
-All 10 supplied CSVs contain 87,533 rows. Fund master contains 40 unique AMFI codes and all 40 are present in NAV history (100% coverage). There are zero exact duplicate rows. The monthly SIP file contains 12 missing yoy_growth_pct values, retained as null.
+## Dashboard specification
 
-AMFI codes are identifiers; their digits do not encode fund house, category or risk. Use fund-master/API metadata.
-See reports/data_quality_report.md for the audit.
-
-## Fund Performance Analytics
-- `scripts/performance_analytics.py` computes daily returns for all 40 schemes from observed NAV dates.
-- `reports/daily_return_validation.md` records the distribution validation.
-- `data/processed/daily_return_validation_summary.csv` contains the headline distribution statistics.
-- Formula: daily_return = NAV_t / NAV_(t-1) - 1.
-- Supplied-series validation: 45,960 daily return observations; 40 schemes; 9 absolute daily moves above 5%; none above 10%.
-- Calendar-filled dates are not used for return distribution statistics.
-
-
-## Dashboard Development — Power BI / Tableau
-
-The dashboard deliverable is organized as a four-page mutual-fund analytics report:
-
+The four-page dashboard is designed around:
 1. **Industry Overview** — AUM, SIP inflows, folio growth and fund-house overview.
-2. **Fund Performance** — scheme-level NAV/performance comparisons and benchmark context.
+2. **Fund Performance** — scheme-level NAV and return comparisons with benchmark context.
 3. **Investor Analytics** — transaction activity, investor behaviour and portfolio composition.
 4. **SIP & Market Trends** — monthly SIP trends and category-wise inflows.
 
-### Dashboard deliverable files
+Each page should include at least two working slicers/filters. Use explicit units in field names and chart labels. A native `.pbix` is a Power BI Desktop artifact and should only be marked complete after it has been opened, validated and saved in Power BI Desktop.
 
-The Windows-ready submission package contains:
-- Four page-level dashboard PNG exports in `Reports/`.
-- Consolidated dashboard PDF in `Reports/Dashboard.pdf`.
-- All ten supplied CSV datasets in `Datasets/`.
-- Power Query staging script and reference-query instructions.
-- DAX measures, Power BI theme JSON, model setup notes and build guide.
-- Python data preparation script in `Source Code/`.
+## Methodology and data-quality notes
 
-### Build the native Power BI report
+- Calculate simple daily returns as `NAV_t / NAV_(t-1) - 1`.
+- Use observed NAV dates for return statistics. If a calendar business-day series is required for charting, reindex and forward-fill only for the relevant display/valuation purpose; do not treat forward-filled zero returns as observed market returns.
+- Annualise trading-day metrics using 252 trading days where appropriate.
+- State the benchmark, risk-free-rate assumption, confidence level and historical window for risk metrics.
+- Keep source date coverage visible because the ten datasets do not share a common reporting period.
+- Identify simulated or synthetic investor records clearly; do not present them as real investor behaviour.
+- Never commit credentials, API keys, personal data, or generated SQLite `.db` files.
 
-The repository package includes the data preparation and Power BI setup assets. To create the native `.pbix` file, open Power BI Desktop on Windows, load the CSVs using the supplied Power Query instructions, create the relationships and visuals from `Documentation/PowerBI_Build_Guide.txt`, then save as `bluestock_mf_dashboard.pbix`.
+## Validation already documented
 
-**Data coverage note:** the supplied source files have different date ranges. NAV and benchmark history extend through 29 May 2026; investor transactions run from 1 January 2024 to 30 May 2025; category inflows cover FY2025; and portfolio holdings are a 31 December 2025 snapshot. Dashboard labels should retain these distinctions rather than imply a common reporting date.
+The initial source-data audit recorded 87,533 rows across the ten supplied CSV files, 40 unique AMFI scheme codes, complete scheme-code coverage in the NAV history, and no exact duplicate rows. The detailed audit and validation notes are available under `reports/` and `day2/`.
+
+## Reproducibility
+
+Use relative paths based on the project root, retain raw inputs unchanged, and regenerate processed data and metrics from scripts/notebooks. Review the output validation reports before using results in the final report or presentation.
+
+## Disclaimer
+
+This project is an educational analytics exercise, not investment advice. Historical returns and modelled scenarios do not guarantee future performance.
