@@ -6,75 +6,46 @@ An end-to-end mutual-fund analytics project covering data ingestion, cleaning, S
 
 | ID | Deliverable | Repository location / implementation |
 |---|---|---|
-| D1 | ETL pipeline | `scripts/` — ingestion, cleaning/loading and live NAV fetch utilities |
-| D2 | SQLite database | `sql/schema.sql`, `sql/queries.sql`, `day2/schema.sql`, `day2/queries.sql`; database files are intentionally excluded from Git |
-| D3 | EDA | `notebooks/` and data-quality/audit material under `reports/` |
-| D4 | Performance metrics | `scripts/performance_analytics.py`, `sql/performance_analytics_queries.sql`, validation summary under `data/processed/` |
-| D5 | Interactive dashboard | `dashboard/` and dashboard build assets/documentation in the submission materials; a native PBIX must be saved from Power BI Desktop |
-| D6 | Advanced analytics | Advanced risk, cohort, recommendation and simulation work should be placed in `notebooks/05_advanced_analytics.ipynb` and supporting scripts |
-| D7 | Final report and slides | `reports/` |
+| D1 | ETL pipeline | `scripts/` and `final_submission/` |
+| D2 | SQLite database | `sql/` and the downloadable final submission package |
+| D3 | EDA | `notebooks/` and `reports/` |
+| D4 | Performance metrics | `scripts/performance_analytics.py` and final report |
+| D5 | Interactive dashboard | `dashboard/`; local HTML dashboard preview is included in final package |
+| D6 | Advanced analytics | Benchmark/risk analysis notes and performance review |
+| D7 | Final report and slides | Downloadable final submission package; report and 12-slide deck |
 
 ## Repository structure
 
-- `data/raw/` — original source CSVs (large/raw data may be supplied separately).
-- `data/processed/` — reproducible processed outputs and validation summaries.
+- `data/raw/` — original source data (large datasets may be supplied separately).
+- `data/processed/` — processed outputs and validation summaries.
 - `scripts/` — Python ingestion, cleaning, NAV retrieval and analytics.
 - `sql/` — SQLite schema and analytical queries.
 - `notebooks/` — reproducible analysis notebooks.
 - `dashboard/` — dashboard assets and build documentation.
-- `reports/` — audit reports, data dictionary and final project documentation.
-- `day2/` — database schema, queries, data dictionary and verification outputs.
+- `reports/` — audit reports, data dictionary and project documentation.
+- `final_submission/` — final release README, master ETL runner, pipeline utilities, report summary and demo recording guide.
 
-## Setup (Windows PowerShell)
+## Setup
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Run the ingestion pipeline (where the source data is available):
-
-```powershell
-python scripts/data_ingestion.py --skip-nav
-python scripts/clean_and_load.py
-python scripts/performance_analytics.py
-```
-
-Live NAV retrieval requires an internet connection:
-
-```powershell
-python scripts/live_nav_fetch.py
-```
-
-## Dashboard specification
-
-The four-page dashboard is designed around:
-1. **Industry Overview** — AUM, SIP inflows, folio growth and fund-house overview.
-2. **Fund Performance** — scheme-level NAV and return comparisons with benchmark context.
-3. **Investor Analytics** — transaction activity, investor behaviour and portfolio composition.
-4. **SIP & Market Trends** — monthly SIP trends and category-wise inflows.
-
-Each page should include at least two working slicers/filters. Use explicit units in field names and chart labels. A native `.pbix` is a Power BI Desktop artifact and should only be marked complete after it has been opened, validated and saved in Power BI Desktop.
+Python 3.10+ recommended. Install dependencies from the project requirements file. Run the pipeline from the project root when the source datasets are available.
 
 ## Methodology and data-quality notes
 
 - Calculate simple daily returns as `NAV_t / NAV_(t-1) - 1`.
-- Use observed NAV dates for return statistics. If a calendar business-day series is required for charting, reindex and forward-fill only for the relevant display/valuation purpose; do not treat forward-filled zero returns as observed market returns.
+- Use observed NAV dates for return statistics; do not manufacture weekend/holiday returns.
 - Annualise trading-day metrics using 252 trading days where appropriate.
-- State the benchmark, risk-free-rate assumption, confidence level and historical window for risk metrics.
-- Keep source date coverage visible because the ten datasets do not share a common reporting period.
+- State benchmark, risk-free-rate assumption, confidence level and historical window for risk metrics.
+- Keep source date coverage visible because datasets do not share a common reporting period.
 - Identify simulated or synthetic investor records clearly; do not present them as real investor behaviour.
-- Never commit credentials, API keys, personal data, or generated SQLite `.db` files.
+- Never commit credentials, API keys or personal data.
 
-## Validation already documented
+## Final capstone snapshot
 
-The initial source-data audit recorded 87,533 rows across the ten supplied CSV files, 40 unique AMFI scheme codes, complete scheme-code coverage in the NAV history, and no exact duplicate rows. The detailed audit and validation notes are available under `reports/` and `day2/`.
+The packaged project contains 10 datasets and 87,533 rows: 40 schemes, 46,000 NAV observations, 32,778 simulated investor transactions, 90 AUM records, 48 SIP months, 144 category-flow rows, 21 folio observations, 322 holdings and 8,050 benchmark observations.
 
-## Reproducibility
+The final report records a December 2025 SIP inflow of ₹31,002 crore and 9.35 crore active SIP accounts in the supplied series. Latest AMC AUM values are SBI MF ₹12.50 lakh crore, ICICI Prudential MF ₹10.74 lakh crore and HDFC MF ₹9.30 lakh crore. Mean reported 3-year scheme return is 14.09% and mean Sharpe ratio is 1.36.
 
-Use relative paths based on the project root, retain raw inputs unchanged, and regenerate processed data and metrics from scripts/notebooks. Review the output validation reports before using results in the final report or presentation.
+**Important limitations:** investor transactions are simulated sample records; scheme-level risk metrics are supplied precomputed values and need independent reconciliation; the dashboard preview is local HTML, not a hosted Power BI/Tableau deployment. The downloadable final ZIP contains the 18-page report, 12-slide presentation, complete local folder structure, processed datasets, SQLite database and dashboard visuals.
 
 ## Disclaimer
 
