@@ -1,0 +1,14 @@
+{
+  "name": "Bluestock MF Intelligence",
+  "dataColors": [
+    "#3156D9",
+    "#21B6C7",
+    "#F3B43F",
+    "#E36B72",
+    "#6C78A8",
+    "#7DB7A6"
+  ],
+  "background": "#F4F6FB",
+  "foreground": "#17213C",
+  "tableAccent": "#3156D9"
+}
