@@ -1,0 +1,10 @@
+WINDOWS QUICK START
+
+1. Install Power BI Desktop: https://www.microsoft.com/en-us/download/details.aspx?id=58494
+2. Extract the submission package.
+3. Open Power BI Desktop > Blank report > Transform data.
+4. Follow Documentation/PowerQuery_Reference_Queries.txt to load all 10 CSVs.
+5. Follow Documentation/PowerBI_Build_Guide.txt for relationships and visuals.
+6. Save as bluestock_mf_dashboard.pbix.
+
+The supplied PNGs and PDF are visual exports/references. The PBIX must be saved in Power BI Desktop.
